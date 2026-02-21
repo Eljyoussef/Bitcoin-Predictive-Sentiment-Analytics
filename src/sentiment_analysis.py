@@ -1,19 +1,14 @@
 from serpapi import GoogleSearch
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
-from sqlalchemy.orm import Session
-from database import SessionLocal
 from textblob import TextBlob
+from config.settings import SERPAPI_KEY
 
-db: Session = SessionLocal()
-
-# Get the news data
 def get_data(parameters):
+    # Override with our config key
+    parameters['api_key'] = SERPAPI_KEY
     search = GoogleSearch(parameters)
-    results = search.get_dict()
-    return results
+    return search.get_dict()
 
-
-#append data to dictionary and sort by date
 def data_to_dict(data):
     stories = []
     for story in data.get('news_results', []):
@@ -23,7 +18,6 @@ def data_to_dict(data):
     stories.reverse()
     return stories
 
-#VADER sentiment analysis
 def sentiment_analysis(data):
     SIA = SentimentIntensityAnalyzer()    
     for x in data:
@@ -39,5 +33,3 @@ def sentiment_analysis(data):
         x['textblob_polarity'] = textblob_dict['polarity']
         x['combined_sentiment'] = (0.7 * float(sentimentVader['compound'])) + (0.3 * float(textblob_dict['polarity']))
     return data
-
-

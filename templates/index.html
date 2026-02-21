@@ -1,120 +1,358 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Crypto Sentiment Dashboard</title>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    </head>
-    <body>
-        <header class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow">
-            <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3" href="#">Bitcoin Sentiment Analysis</a>
-        </header>
-        <div class="container-fluid">
-            <div class="row">
-                <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
-                    <div class="position-sticky pt-3">
-                        <ul class="nav flex-column">
-                            <li class="nav-item">
-                                <a class="nav-link active" aria-current="page" href="#">
-                                    <span data-feather="home"></span>
-                                    Dashboard
-                                </a>
-                            </li>
-                        </ul>
-                        <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
-                            <span>Data Fetches</span>
-                            <a class="link-secondary" href="#" aria-label="Add a new report">
-                                <span data-feather="plus-circle"></span>
-                            </a>
-                        </h6>
-                        <ul class="nav flex-column mb-2">
-                            <li class="nav-item">
-                                <a class="nav-link" href="/fetch-and-store-training-data">
-                                    <span data-feather="file-text"></span>
-                                    Training Data
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="/fetch-and-store-data">
-                                    <span data-feather="file-text"></span>
-                                    Sentiment Data
-                                </a>
-                            </li>
-                        </ul>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Crypto Predictive Dashboard</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --primary-dark: #0a0e17;
+            --accent-blue: #3b82f6;
+            --border-color: rgba(0, 0, 0, 0.05);
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+        }
+
+        /* Sleek Dark Navbar */
+        .navbar {
+            background-color: var(--primary-dark) !important;
+            border-bottom: 1px solid #1f2937;
+            padding: 12px 0;
+        }
+        .navbar-brand {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.5px;
+            color: #ffffff !important;
+        }
+
+        /* Professional Card Styling */
+        .graph-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            margin-bottom: 24px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .graph-container:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        }
+
+        /* Quant Terminal Banner */
+        .quant-banner {
+            background: #111827;
+            border-left: 4px solid var(--accent-blue);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(17, 24, 39, 0.15);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Live Pulsing Indicator */
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981; /* Green */
+            border-radius: 50%;
+            margin-right: 8px;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Prediction Text Styling */
+        .pred-output {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #f3f4f6;
+            margin: 0;
+            letter-spacing: -0.3px;
+        }
+
+        /* Table Styling */
+        .table-card {
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            overflow: hidden;
+        }
+        .table-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 20px;
+        }
+        .table-header h5 {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin: 0;
+        }
+        table {
+            margin: 0;
+        }
+        thead {
+            background-color: #f9fafb;
+        }
+        th {
+            font-weight: 500 !important;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            padding: 12px 20px !important;
+            border-bottom: none !important;
+        }
+        td {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            padding: 12px 20px !important;
+            vertical-align: middle;
+            color: var(--text-main);
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        /* Dynamic Colors for table values */
+        .positive-val { color: #10b981; font-weight: 600; }
+        .negative-val { color: #ef4444; font-weight: 600; }
+    </style>
+</head>
+<body>
+    
+   <header class="navbar px-4 shadow-sm">
+        <div class="container-fluid d-flex justify-content-between">
+            <span class="navbar-brand mb-0 h1">
+                <span style="color: var(--accent-blue);">▶</span> QUANT_ENGINE_V1
+            </span>
+            <button id="verifyBtn" class="btn btn-outline-light btn-sm" style="font-family: 'JetBrains Mono', monospace;">
+                <span class="spinner-border spinner-border-sm d-none" id="verifySpinner" role="status" aria-hidden="true"></span>
+                [ RUN_SENIOR_VERIFICATION ]
+            </button>
+        </div>
+    </header>
+   
+    <div class="modal fade" id="verificationModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content" style="background-color: #0a0e17; color: #e5e7eb; border: 1px solid #374151;">
+                <div class="modal-header" style="border-bottom: 1px solid #1f2937;">
+                    <h5 class="modal-title" style="font-family: 'JetBrains Mono', monospace; color: #10b981;">
+                        ▶ ORACLE_VERIFICATION_REPORT
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="verificationContent" style="font-family: 'Inter', sans-serif; font-size: 0.95rem; line-height: 1.6;">
                     </div>
-                </nav>
-                <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-                        <h1 class="h2">Dashboard</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid mt-4 px-4 pb-5">
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="quant-banner">
+                    <div class="live-indicator">
+                        <div class="pulse-dot"></div>
+                        SYSTEM_LIVE
                     </div>
-                    <div class="my-4 w-100">
-                        {{ sentiment_graph|safe }}
-                        {{ btc_graph|safe }}
+                    <div class="pred-output" id="ml-output" data-target="{{ pred_text }}">
+                        INITIALIZING_TENSORS...
                     </div>
-                    <h2>Day Stats</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="graph-container">
+                    {{ graph_candle|safe }}
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="graph-container">
+                    {{ graph_overlay|safe }}
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="graph-container">
+                    {{ graph_macro_price|safe }}
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="graph-container">
+                    {{ graph_macro_sent|safe }}
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-12">
+                <div class="card table-card">
+                    <div class="table-header">
+                        <h5>Model Training Vectors (T-10)</h5>
+                    </div>
                     <div class="table-responsive">
-                        <table class="table table-striped table-sm">
+                        <table class="table table-hover table-borderless">
                             <thead>
                                 <tr>
-                                    <th scope="col">Date</th>
-                                    <th scope="col">Overall Vader Score</th>
-                                    <th scope="col">Overall Textblob Score</th>
-                                    <th scope="col">Combined Sentiment</th>
-                                    <th scope="col">Bitcoin Price</th>
-                                    <th scope="col">Bitcoin Volume</th>
-                                    <th scope="col">Bitcoin Price Volatility</th>
+                                    <th>Timestamp</th>
+                                    <th>Close (£)</th>
+                                    <th>Sentiment Score</th>
+                                    <th>Target Move</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {% for data in training_data %}
                                     <tr>
-                                        <td>{{ data.date }}</td>
-                                        <td>{{ data.vader_score }}</td>
-                                        <td>{{ data.textblob_score }}</td>
-                                        <td>{{ data.combined_sentiment }}</td>
-                                        <td>{{ data.btc_price }}</td>
-                                        <td>{{ data.btc_volume }}</td>
-                                        <td>{{ data.price_volatility }}</td>
+                                        <td style="color: var(--text-muted);">{{ data.date.strftime('%Y-%m-%d') }}</td>
+                                        <td>£{{ "{:,.2f}".format(data.btc_price) }}</td>
+                                        <td class="sentiment-cell">{{ "{:.3f}".format(data.combined_sentiment) }}</td>
+                                        <td class="move-cell">
+                                            {% if data.predicted_percent_move %}
+                                                {{ "{:.2f}".format(data.predicted_percent_move) }}%
+                                            {% else %}
+                                                <span style="color: var(--text-muted);">NULL</span>
+                                            {% endif %}
+                                        </td>
                                     </tr>
                                 {% endfor %}
                             </tbody>
                         </table>
                     </div>
-                    <h2>Articles</h2>
-                    <div class="table-responsive">
-                        <table class="table table-striped table-sm">
-                            <thead>
-                                <tr>
-                                    <th scope="col">#</th>
-                                    <th scope="col">Title</th>
-                                    <th scope="col">Date</th>
-                                    <th scope="col">Vader Sentiment</th>
-                                    <th scope="col">Vader Compound</th>
-                                    <th scope="col">Textblob Sentiment</th>
-                                    <th scope="col">Textblob Polarity</th>
-                                    <th scope="col">Combined Sentiment</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for article in articles %}
-                                    <tr>
-                                        <td>{{ article.id }}</td>
-                                        <td>{{ article.title }}</td>
-                                        <td>{{ article.date }}</td>
-                                        <td>{{ article.vader_sentiment }}</td>
-                                        <td>{{ article.vader_compound }}</td>
-                                        <td>{{ article.textblob_sentiment }}</td>
-                                        <td>{{ article.textblob_polarity }}</td>
-                                        <td>{{ article.combined_sentiment }}</td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                </main>
+                </div>
             </div>
         </div>
-    </body>
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons@4.28.0/dist/feather.min.js" integrity="sha384-uO3SXW5IuS1ZpFPKugNNWqTZRRglnUJK6UAZ/gxOX80nxEkN9NcGZTftn6RzhGWE" crossorigin="anonymous"></script>
-</html>      
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Terminal-Style Cipher Decoding for Header
+            const outputElement = document.getElementById('ml-output');
+            const finalString = outputElement.getAttribute('data-target');
+            const characters = '0123456789ABCDEFHIJKLMNOPQRSTUVWXYZ';
+            let iterations = 0;
+
+            if (finalString && finalString !== "Pending ML Run...") {
+                const interval = setInterval(() => {
+                    outputElement.innerText = finalString.split('').map((char, index) => {
+                        if(index < iterations) return char;
+                        return characters[Math.floor(Math.random() * characters.length)];
+                    }).join('');
+                    
+                    if(iterations >= finalString.length) clearInterval(interval);
+                    iterations += 1/2; 
+                }, 30);
+                
+                // Color injection after decoding
+                setTimeout(() => {
+                    if(finalString.includes("Bullish") || finalString.includes("BULLISH")) {
+                        outputElement.innerHTML = finalString.replace(/Bullish|BULLISH/gi, "<span style='color: #10b981; font-weight: bold;'>BULLISH</span>");
+                    } else if (finalString.includes("Bearish") || finalString.includes("BEARISH")) {
+                        outputElement.innerHTML = finalString.replace(/Bearish|BEARISH/gi, "<span style='color: #ef4444; font-weight: bold;'>BEARISH</span>");
+                    }
+                }, 1500);
+            } else {
+                outputElement.innerText = finalString || "AWAITING_QUANT_SIGNAL...";
+            }
+
+            // 2. Dynamic Data Vector Highlighting
+            document.querySelectorAll('.move-cell, .sentiment-cell').forEach(cell => {
+                const text = cell.innerText.replace('%', '').trim();
+                if(text === "NULL" || text === "-") return;
+                
+                const value = parseFloat(text);
+                if(value > 0) {
+                    cell.style.color = '#10b981';
+                    cell.innerHTML = '▲ ' + cell.innerText;
+                } else if (value < 0) {
+                    cell.style.color = '#ef4444';
+                    cell.innerHTML = '▼ ' + cell.innerText;
+                }
+            });
+
+            // 3. Oracle Verification Logic (Machine-to-Machine)
+            const verifyBtn = document.getElementById('verifyBtn');
+            const verificationContent = document.getElementById('verificationContent');
+            const verificationModal = new bootstrap.Modal(document.getElementById('verificationModal'));
+
+            verifyBtn.addEventListener('click', async () => {
+                // UI State: Lockdown Mode
+                verifyBtn.disabled = true;
+                verifyBtn.innerHTML = `
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> 
+                    ESTABLISHING_ENCRYPTED_LINK...
+                `;
+
+                try {
+                    const response = await fetch('/verify-prediction');
+                    
+                    if (!response.ok) throw new Error('API_REJECTION');
+
+                    // We are expecting an HTML fragment from templates/verification_report.html
+                    const htmlReport = await response.text(); 
+                    
+                    // Injecting the report
+                    verificationContent.innerHTML = htmlReport;
+                    
+                    // Show the terminal report
+                    verificationModal.show();
+                    
+                } catch (error) {
+                    console.error('Quant Node Error:', error);
+                    verificationContent.innerHTML = `
+                        <div style="font-family: 'JetBrains Mono', monospace; padding: 20px; color: #ef4444;">
+                            [SYSTEM_FAILURE]<br>
+                            NODE_ID: ORACLE_V2<br>
+                            STATUS: OFFLINE<br>
+                            REASON: ${error.message}
+                        </div>
+                    `;
+                    verificationModal.show();
+                } finally {
+                    // Reset Trigger
+                    verifyBtn.disabled = false;
+                    verifyBtn.innerHTML = '[ RUN_VERIFICATION_REPORT ]';
+                }
+            });
+        });
+    </script>

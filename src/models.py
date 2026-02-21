@@ -1,7 +1,5 @@
-from sqlalchemy import Column, Integer, String, Float, DateTime, Boolean
-from database import Base
-
-
+from sqlalchemy import Column, Integer, String, Float, DateTime
+from src.database import Base
 
 class NewsArticle(Base):
     __tablename__ = "news_articles"
@@ -15,7 +13,6 @@ class NewsArticle(Base):
     textblob_polarity = Column(Float)
     combined_sentiment = Column(Float)
 
-
 class TrainingData(Base):
     __tablename__ = 'training_data'
     
@@ -26,12 +23,17 @@ class TrainingData(Base):
     combined_sentiment = Column(Float)
     sentiment_momentum = Column(Float)
     
-    
-    btc_price = Column(Float)
+    btc_open = Column(Float)
+    btc_high = Column(Float)
+    btc_low = Column(Float)
+    btc_price = Column(Float) 
     btc_volume = Column(Float)
     price_volatility = Column(Float)
     
-    next_day_prediction = Column(Boolean)
+    predicted_open = Column(Float, nullable=True)
+    predicted_high = Column(Float, nullable=True)
+    predicted_low = Column(Float, nullable=True)
+    predicted_close = Column(Float, nullable=True)
+    predicted_percent_move = Column(Float, nullable=True)
     
-    total_articles = Column(Integer, default=0)  
-
+    total_articles = Column(Integer, default=0)
